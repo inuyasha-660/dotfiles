@@ -1,118 +1,43 @@
-require("core.options")
-require("core.keymaps")
-require("config.lazy")
+-- Hint: use `:h <option>` to figure out the meaning if needed
+vim.opt.clipboard = 'unnamedplus' -- use system clipboard
+vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
+vim.opt.mouse = 'a' -- allow the mouse to be used in Nvim
 
-require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all" (the five listed parsers should always be installed)
-  ensure_installed = { "lua", "vim", "vimdoc", "query","go","html","css","bash","markdown","toml","yaml","json" },
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
-  highlight = {
-    enable = true,
-    additional_vim_regex_highlighting = false,
-  },
-}
+-- Tab
+vim.opt.tabstop = 4 -- number of visual spaces per TAB
+vim.opt.softtabstop = 4 -- number of spacesin tab when editing
+vim.opt.shiftwidth = 4 -- insert 4 spaces on a tab
+vim.opt.expandtab = true -- tabs are spaces, mainly because of python
 
-require('lualine').setup {
-    options = { theme = 'material' }
-}
+-- UI config
+vim.opt.number = true -- show absolute number
+vim.opt.relativenumber = true -- add numbers to each line on the left side
+vim.opt.cursorline = true -- highlight cursor line underneath the cursor horizontally
+vim.opt.splitbelow = true -- open new vertical split bottom
+vim.opt.splitright = true -- open new horizontal splits right
+vim.opt.termguicolors = true        -- enabl 24-bit RGB color in the TUI
+vim.opt.showmode = false -- we are experienced, wo don't need the "-- INSERT --" mode hint
+vim.opt.signcolumn = "yes"
+--vim.cmd 'colorscheme retrobox' -- use the theme of retrobox
 
-require("mason").setup({
-    ui = {
-        icons = {
-            package_installed = "✓",
-            package_pending = "➜",
-            package_uninstalled = "✗"
-        }
-    }
-})
+-- Searching
+vim.opt.incsearch = true -- search as characters are entered
+vim.opt.hlsearch = true -- do not highlight matches
+vim.opt.ignorecase = true -- ignore case in searches by default
+vim.opt.smartcase = true -- but make it case sensitive if an uppercase is entered
 
-require("mason-lspconfig").setup {
-    
-    ensure_installed = {"clangd","cssls","gopls","golangci_lint_ls","lua_ls","ast_grep","bashls"},
+vim.g.mapleader = ","
 
-    automatic_installation = true,
+local keymap = vim.keymap
 
-    handlers = nil,
-}
+-- ---------- 视觉模式 ---------- ---
+-- 单行或多行移动
+keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 
-require'lspconfig'.ast_grep.setup{}
+keymap.set("n", "<leader>sv","<C-w>v") -- 水平新增窗口
+keymap.set("n", "<leader>sh","<C-w>s") -- 垂直新增窗口
 
-require'lspconfig'.bashls.setup{}
+keymap.set("n","<leader>nh",":nohl<CR>") -- 取消搜索结果高亮
 
-require'lspconfig'.lua_ls.setup {
-  on_init = function(client)
-    local path = client.workspace_folders[1].name
-    if vim.loop.fs_stat(path..'/.luarc.json') or vim.loop.fs_stat(path..'/.luarc.jsonc') then
-      return
-    end
-
-    client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
-      runtime = {
-        -- Tell the language server which version of Lua you're using
-        -- (most likely LuaJIT in the case of Neovim)
-        version = 'LuaJIT'
-      },
-      -- Make the server aware of Neovim runtime files
-      workspace = {
-        checkThirdParty = false,
-        library = {
-          vim.env.VIMRUNTIME
-          -- Depending on the usage, you might want to add additional paths here.
-          -- "${3rd}/luv/library"
-          -- "${3rd}/busted/library",
-        }
-        -- or pull in all of 'runtimepath'. NOTE: this is a lot slower
-        -- library = vim.api.nvim_get_runtime_file("", true)
-      }
-    })
-  end,
-  settings = {
-    Lua = {}
-  }
-}
-
-require'lspconfig'.clangd.setup{}
-
---Enable (broadcasting) snippet capability for completion
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem.snippetSupport = true
-
-require'lspconfig'.cssls.setup {
-  capabilities = capabilities,
-}
-
-require'lspconfig'.gopls.setup{}
-require'lspconfig'.golangci_lint_ls.setup{}
-
-local cmp = require'cmp'
-require'cmp'.setup {
-    mapping = cmp.mapping.preset.insert({
-      ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-      ['<C-f>'] = cmp.mapping.scroll_docs(4),
-      ['<C-Space>'] = cmp.mapping.complete(),
-      ['<C-e>'] = cmp.mapping.abort(),
-      ['<C-j>'] = cmp.mapping.select_next_item(), -- 下一个
-      ['<C-k>'] = cmp.mapping.select_prev_item(), -- 上一个
-      ['<CR>'] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
-    }), 
-
-    sources = {
-    { name = 'nvim_lsp' },
-    { name = 'vsnip' },
-  }
-}
-
-vim.opt.termguicolors = true
-require("bufferline").setup{
-    options = {
-		offsets = {
-        {
-            filetype = "NvimTree",
-            text = "File Explorer",
-            highlight = "Directory",
-            separator = true -- use a "true" to enable the default, or set your own character
-        }
-    },
-  }
-}
+vim.cmd.colorscheme("retrobox")

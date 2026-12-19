@@ -1,5 +1,6 @@
 [window]
 dimensions = { columns = 145, lines = 42 }
+dynamic_title = true
 
 [font]
 normal = { family = "Hack Nerd Font Mono", style = "Regular" }
@@ -7,3 +8,10 @@ bold = { family = "Hack Nerd Font Mono", style = "Bold" }
 italic = { family = "Hack Nerd Font Mono", style = "Italic" }
 size = 18.0
 
+[keyboard]
+bindings = [
+    { key = "J", mods = "Control", action = "ScrollPageDown" },
+    { key = "K", mods = "Control", action = "ScrollPageUp" },    
+    
+    { key = "S", mods = "Alt", action = "ToggleViMode"}
+]

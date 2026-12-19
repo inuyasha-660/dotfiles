@@ -13,7 +13,8 @@ alias l='ls -CF'
 alias sudo='sudo '
 
 # Env
-export PATH="$PATH:$(go env GOBIN):~/.local/bin:$(go env GOPATH)/bin"
+export PATH="$PATH:~/utils/bin:~/.local/bin"
+export EDITOR='nvim'
 
 # vimode
 set -o vi
